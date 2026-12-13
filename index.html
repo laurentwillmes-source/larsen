@@ -445,6 +445,30 @@ dialog{border:1px solid var(--line);border-radius:18px;margin:auto;max-height:85
 @media(max-width:540px){.wrap{padding-inline:16px}.songs{grid-template-columns:1fr;gap:12px}.song{padding:20px;grid-template-columns:52px minmax(0,1fr);gap:14px}.song .disc{grid-column:auto;width:50px;height:50px}.song .disc::after{inset:16px;border-width:6px}.song .t{font-size:23px}.song .a{margin-top:6px}.song .meta{grid-column:2;padding-top:10px}.brand small{display:none}.h-page{font-size:40px}.h-step{font-size:32px}.drill{padding:16px;gap:14px}.block{padding:18px}.facts-list,.sources{grid-template-columns:1fr}.tuning-btn .notes{font-size:16px}.tuning-btn{gap:8px}.dial{min-height:300px;padding:18px}.dial svg{max-width:220px}.note{font-size:78px}.hint{font-size:15px}.drill-ctrl .voice{width:100%;min-height:44px}.drill-ctrl .seg{min-width:0;flex-basis:100%}.lnav{padding-bottom:8px}.next-btn{font-size:15px}.dc-next{font-size:12px}.mode-seg a{padding:8px}.man .tab-wrap{flex-basis:100%}dialog{max-width:calc(100% - 16px)}.level{font-size:12px}}
 @media(prefers-color-scheme:dark){:root{--bg:#161c18;--surface:#202923;--surface-2:#303a32;--line:#3e4940;--fg:#edf1eb;--muted:#adb7ad;--accent:#8aafff;--accent-text:#a7c2ff;--on-accent:#10234b;--btn:#dfe9df;--btn-fg:#17271c;--lamp-off:#435045;color-scheme:dark}.cell.on .arr{color:var(--btn-fg)}}
 
+
+/* Comfortable reading at all viewport sizes; rem values follow browser preferences. */
+body{font-size:1.125rem;line-height:1.65}
+button,input,select{font-size:1rem}
+.sub,.lead,.lesson-copy .lead,.lesson-copy .lsec p,.prof p,.help-intro,.sb-how{font-size:1.125rem;line-height:1.65}
+.note-small,.more,.song .a,.song .meta,.facts span,.facts-list dt,.sources h3,.sources ul,.eyebrow,.brand small,.block h3,.lsec h3,.prof h3,.prof-quote cite,.sheet h3,.crit label,.practice-neck p,.man-count,.dc-next,.dc-note,.tag,.level,.mode p,.mode p b,.string .num,.string .fr,.tuning-btn .lbl,.alt span,.blocks p,.blocks .bh span,.help-head,.levels span{font-size:1rem;line-height:1.5;letter-spacing:normal;text-transform:none}
+.ghost,.back,.listen,.primary,.primary.running,.secondary,.next-btn,.drill-go,.voice,.seg button,.tempo-seg button b,.mode-seg a,nav.tabs a,.hard-link,.lesson-details summary{font-size:1rem;line-height:1.4;letter-spacing:normal;text-transform:none;min-height:44px}
+.cell .cnt,.cell .arr small,.cell .mark{font-size:.875rem;line-height:1.35;height:auto;min-height:1.35em;overflow:visible}
+.cell .mark.acc{font-size:1rem;height:auto;line-height:1.35}
+.cell .arr{min-height:32px;height:auto}
+.hint{font-size:1.125rem;line-height:1.5;min-height:1.5em}
+.h-page{font-size:clamp(2.25rem,5vw,4rem)}.h-step{font-size:clamp(2rem,3.8vw,3rem)}
+.chords,.lesson-copy .chords{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.chord svg{max-width:170px}.chord{min-width:0}
+.practice-neck{overflow-x:auto}.practice-neck svg{min-width:342px;max-height:none}
+.practice-neck svg text{font-size:14px}
+.tab-wrap .tab{width:max(100%,520px);min-width:520px}
+.tab-wrap::after{content:"Fais défiler la tablature horizontalement si nécessaire.";display:block;font-size:1rem;line-height:1.5;color:var(--muted);padding-block:8px;position:sticky;left:0;max-width:100%}
+.drill-ctrl,.actions,.lnav,.mode,.drill-chord,.tuning-btn{flex-wrap:wrap}
+.drill-ctrl .seg{flex-wrap:wrap}.seg button{white-space:normal}
+.lesson-copy,.lesson-practice,.block,.lsec{overflow-wrap:anywhere}
+@media(max-width:540px){.song .meta{grid-column:1/-1}.drill{padding:14px}.drill-row{gap:3px}.chords,.lesson-copy .chords{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.brand{font-size:1.75rem}}
+@media(prefers-color-scheme:dark){.cell .arr{color:var(--accent)}}
+
 </style>
 </head>
 <body>
