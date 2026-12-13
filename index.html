@@ -268,6 +268,7 @@ button.chord::after{content:"+";position:absolute;top:2px;right:8px;font-size:18
 .sources ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px}
 .drill{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px;box-shadow:var(--lift);display:flex;flex-direction:column;gap:10px}
 .drill.running{border-color:var(--fg)}
+.drill-main{display:flex;flex-direction:column;gap:16px;min-width:0}
 .drill-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .drill-head b{font-family:var(--display);font-size:26px;line-height:1;font-weight:800;text-transform:uppercase}
 .tag{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-radius:3px;padding:3px 7px;border:1px solid var(--line);color:var(--muted)}
@@ -406,12 +407,50 @@ dialog::backdrop{background:rgba(10,10,9,.55)}
   .primary{padding:12px;font-size:25px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Responsive practice studio: shared mobile PWA and desktop interface. */
+:root{--bg:#f1f2ef;--surface:#fff;--surface-2:#e9ece8;--line:#d8dcd6;--fg:#202720;--muted:#60695f;--accent:#d94920;--accent-text:#b53412;--on-accent:#fff;--btn:#25382b;--btn-fg:#fff;--dot:var(--accent);--lift:none;--font:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--display:var(--font);color-scheme:light}
+body{font-size:16px;line-height:1.55;height:100dvh}
+.wrap{max-width:1240px;padding-inline:32px}
+header.top{background:var(--surface);border-bottom:1px solid var(--line)}
+header.top .wrap{padding-block:20px;min-height:80px}
+.brand{font-size:29px;font-weight:750;letter-spacing:-1.3px;text-transform:none;gap:18px}
+.brand small{font-size:12px;letter-spacing:0;font-weight:500;border-left:1px solid var(--line);padding-left:18px}
+.view{padding-block:32px;gap:24px}
+.h-page{font-size:clamp(36px,5vw,64px);line-height:1.05;letter-spacing:-.055em;font-weight:650;text-transform:none;text-wrap:pretty}
+.h-step{font-size:clamp(30px,3.8vw,48px);line-height:1.1;letter-spacing:-.045em;font-weight:650;text-transform:none;text-wrap:pretty}
+.eyebrow{font-size:12px;letter-spacing:.1em;margin-bottom:12px}
+.sub{max-width:60ch;line-height:1.65}.lead{font-size:19px;color:var(--muted);max-width:65ch}
+button,a{touch-action:manipulation}.ghost,.back,.listen{min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-transform:none;letter-spacing:0;font-size:14px;font-weight:600;border-radius:8px}
+.primary,.secondary,.next-btn,.drill-go{font-size:16px;font-weight:650;letter-spacing:0;text-transform:none;border-radius:9px;min-height:48px;box-shadow:none;line-height:1.35}
+.primary::before{display:none}.primary.running{font-size:16px;min-height:48px}
+nav.tabs .wrap{max-width:480px}nav.tabs a{font-size:14px;text-transform:none;letter-spacing:0;min-height:62px;font-weight:600}
+nav.tabs a[aria-current=page]{color:var(--accent-text)}nav.tabs a[aria-current=page]::before{left:36%;right:36%;height:2px}
+#view-songs{gap:20px}.songs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;border:0;margin-top:12px}
+.song{height:100%;display:grid;grid-template-columns:1fr auto;align-content:start;align-items:start;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;transition:border-color .15s,transform .15s}
+.song:hover{border-color:var(--accent);transform:translateY(-2px)}
+.song .disc{grid-column:1/-1;width:70px;height:70px;box-shadow:none;background:repeating-radial-gradient(circle,#26372c 0 3px,#344638 4px 5px);position:relative}
+.song .disc::after{content:"";position:absolute;inset:23px;border:9px solid var(--accent);border-radius:50%;background:var(--surface)}
+.song .t{font-size:25px;line-height:1.12;text-transform:none;letter-spacing:-.7px;font-weight:650;overflow-wrap:anywhere}.song .a{font-size:14px;margin-top:10px}.song .meta{font-size:12px;text-transform:none;letter-spacing:0;line-height:1.7;grid-column:1/-1;margin:0;text-align:left;border-top:1px solid var(--line);padding-top:14px}.stars{margin-bottom:5px}
+.song .lesson{color:var(--accent-text)}
+#view-tuner{max-width:650px;gap:16px;min-height:0}.dial{min-height:350px;border-radius:18px;padding:28px}.dial svg{max-width:280px}.note{font-size:100px;letter-spacing:-6px;margin-block:16px}.hint{font-size:17px;text-transform:none;letter-spacing:0;font-weight:500}.tuning-btn{padding:18px;border-radius:12px}.tuning-btn .name{font-size:24px;text-transform:none;line-height:1.3}.tuning-btn .notes{font-size:20px;letter-spacing:.03em}.string .peg{box-shadow:none;border:0;font-size:23px}.string .fr,.string .num{font-size:12px}.mode p b{font-size:13px;text-transform:none;letter-spacing:0}
+#view-song{max-width:1000px}.block{padding:24px;background:var(--surface);border:1px solid var(--line);border-radius:14px}.block h3,.lsec h3{border:0;padding:0;font-size:14px;letter-spacing:0;text-transform:none;margin-bottom:8px}.chords{grid-template-columns:repeat(auto-fit,minmax(80px,130px));gap:12px}.chord{border-radius:12px;padding:14px}.chord b{font-size:25px}.facts span{font-size:12px;letter-spacing:0;text-transform:none;border-radius:6px}.prog b{font-size:24px}.note-small{font-size:14px;line-height:1.6}
+#view-learn{gap:24px}.lesson-layout{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr);gap:40px;align-items:start}.lesson-copy,.lesson-practice{min-width:0;display:flex;flex-direction:column;gap:22px}.lesson-practice{position:sticky;top:24px}.lesson-copy .chords{grid-template-columns:repeat(auto-fit,minmax(70px,100px))}.lesson-copy .lead{font-size:18px}.lesson-copy .lsec p{font-size:16px}
+.drill{padding:24px;border-radius:16px;gap:18px;min-width:0}.drill-head b{font-size:19px;line-height:1.3;letter-spacing:-.3px;text-transform:none;font-weight:650}.tag{font-size:11px;letter-spacing:0;text-transform:none}.drill-chord{min-height:50px;align-items:center}.dc-now{font-size:46px;line-height:1;letter-spacing:-2px}.dc-next,.dc-note{font-size:13px;text-transform:none;letter-spacing:0;font-weight:500}.drill-row{gap:5px}.cell{padding:12px 0;border-radius:7px}.cell .cnt{font-size:13px;text-transform:none}.cell .arr{font-size:26px;height:28px}.cell.on{background:var(--btn)}.cell.on .arr{color:#fff}.drill-ctrl{flex-wrap:wrap;gap:10px;border-top:1px solid var(--line);padding-top:16px}.drill-ctrl .seg{min-width:160px}.tempo-seg button{min-width:40px;min-height:46px}.tempo-seg button b{font-size:16px}.drill-go{flex:1;min-width:115px}.seg{border-radius:8px}.practice-neck{padding:16px 6px 6px;background:var(--bg);border-radius:10px;color:var(--fg)}.practice-neck svg{display:block;width:100%;height:auto;max-height:250px}.practice-neck p{font-size:12px;color:var(--muted);margin:8px 8px 4px}.practice-neck .fdot{fill:var(--accent)}
+.lesson-details{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:16px}.lesson-details summary{cursor:pointer;min-height:32px;font-size:14px;font-weight:600}.lesson-details .lsec{margin-top:16px}.prof{border-left-width:3px;padding:18px;border-radius:0 12px 12px 0}.prof h3{font-size:12px;letter-spacing:0;text-transform:none}.crit label{border-radius:10px;font-size:15px}.lnav{border-top:1px solid var(--line);padding-top:20px}.pseg{height:24px;background:linear-gradient(var(--lamp-off),var(--lamp-off)) center/100% 4px no-repeat}.pseg.cur{outline:none;background:linear-gradient(var(--accent),var(--accent)) center/100% 4px no-repeat}.pseg.done{background:linear-gradient(var(--ok),var(--ok)) center/100% 4px no-repeat}.pseg:focus-visible{outline:2px solid var(--accent)}
+.facts-list{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}.facts-list dt{font-size:12px;letter-spacing:0;text-transform:none}.sources{grid-template-columns:1fr 1fr}.sources>div{padding:20px;border-radius:12px}.sources h3{font-size:13px;text-transform:none;letter-spacing:0}.prof-quote p{font-size:19px}.man{flex-wrap:wrap}.man-svg svg{width:125px}.tab-wrap{max-width:100%}.play-head{gap:12px;flex-wrap:wrap}.mode-seg a{min-height:44px;display:flex;align-items:center;font-size:13px;letter-spacing:0;text-transform:none}
+dialog{border:1px solid var(--line);border-radius:18px;margin:auto;max-height:85dvh}.sheet{padding:24px}.sheet-head h2{font-size:25px;text-transform:none}.sheet-head{gap:12px}
+@media(min-width:900px){nav.tabs{position:absolute;top:14px;left:50%;transform:translateX(-50%);border:1px solid var(--line);border-radius:12px;padding:0;overflow:hidden}nav.tabs .wrap{padding:0;width:300px}nav.tabs a{min-height:48px}nav.tabs a[aria-current=page]{background:var(--bg)}nav.tabs a[aria-current=page]::before{display:none}#view-play{max-width:1000px}.neck svg{max-height:260px}#view-learn>.lead,#view-learn>.prof-quote{max-width:800px}}
+@media(max-width:899px){.wrap{padding-inline:20px}.view{padding-top:24px}.songs{grid-template-columns:repeat(2,minmax(0,1fr))}.lesson-layout{grid-template-columns:1fr;gap:24px}.lesson-practice{position:static}.lesson-copy{gap:18px}.lesson-copy .chords{display:grid}.brand small{font-size:12px}header.top .wrap{min-height:68px;padding-block:12px}.lesson-copy .lesson-details{display:block}}
+@media(max-width:540px){.wrap{padding-inline:16px}.songs{grid-template-columns:1fr;gap:12px}.song{padding:20px;grid-template-columns:52px minmax(0,1fr);gap:14px}.song .disc{grid-column:auto;width:50px;height:50px}.song .disc::after{inset:16px;border-width:6px}.song .t{font-size:23px}.song .a{margin-top:6px}.song .meta{grid-column:2;padding-top:10px}.brand small{display:none}.h-page{font-size:40px}.h-step{font-size:32px}.drill{padding:16px;gap:14px}.block{padding:18px}.facts-list,.sources{grid-template-columns:1fr}.tuning-btn .notes{font-size:16px}.tuning-btn{gap:8px}.dial{min-height:300px;padding:18px}.dial svg{max-width:220px}.note{font-size:78px}.hint{font-size:15px}.drill-ctrl .voice{width:100%;min-height:44px}.drill-ctrl .seg{min-width:0;flex-basis:100%}.lnav{padding-bottom:8px}.next-btn{font-size:15px}.dc-next{font-size:12px}.mode-seg a{padding:8px}.man .tab-wrap{flex-basis:100%}dialog{max-width:calc(100% - 16px)}.level{font-size:12px}}
+@media(prefers-color-scheme:dark){:root{--bg:#161c18;--surface:#202923;--surface-2:#303a32;--line:#3e4940;--fg:#edf1eb;--muted:#adb7ad;--accent:#fa8058;--accent-text:#ffa383;--btn:#dfe9df;--btn-fg:#17271c;--lamp-off:#435045;color-scheme:dark}.cell.on .arr{color:var(--btn-fg)}}
+
 </style>
 </head>
 <body>
 
 <header class="top"><div class="wrap">
-  <div class="brand">Larsen<small>LT 6</small></div>
+  <div class="brand">Larsen<small>Un peu chaque jour.</small></div>
   <button class="ghost" id="install-btn" type="button">Installer</button>
 </div></header>
 
@@ -454,8 +493,8 @@ dialog::backdrop{background:rgba(10,10,9,.55)}
 
   <!-- MORCEAUX -->
   <section class="view wrap" id="view-songs" hidden>
-    <h1 class="h-page">Morceaux faciles</h1>
-    <p class="sub">Trois ou quatre accords, un rythme, et c'est parti. Chaque fiche te donne les positions, l'ordre des accords et le geste de la main droite.</p>
+    <p class="eyebrow">Ton studio de guitare</p><h1 class="h-page">À ton rythme.</h1>
+    <p class="sub">Des morceaux que tu aimes. Des gestes simples, expliqués pas à pas. Choisis une leçon et prends le temps de jouer.</p>
     <ul class="songs" id="songs"></ul>
     <p class="more">D'autres morceaux arrivent.</p>
   </section>
@@ -862,7 +901,7 @@ const LESSONS = {
     difficultyText: "Débutant. Trois accords et un seul geste à maîtriser.",
     skill: "Le skank : jouer sur les « et », avec un son bref et une main droite qui ne s'arrête jamais.",
     duration: "Compte environ une semaine à 15 minutes par jour. Certains iront plus vite, d'autres plus lentement, et c'est très bien comme ça.",
-    how: "Neuf étapes courtes, une seule nouveauté à chaque fois. Coche les critères quand tu y arrives : c'est toi le juge, l'app ne t'écoute pas pendant la leçon. Ta progression reste sur ce téléphone.",
+    how: "Neuf étapes courtes, une seule nouveauté à chaque fois. Coche les critères quand tu y arrives : c'est toi le juge, l'app ne t'écoute pas pendant la leçon. Ta progression reste sur cet appareil.",
     sources: {
       fromSong: [
         "Les accords Sol, Do, Ré et leur ordre viennent de tablatures publiées. Ils n'ont pas encore été vérifiés à l'oreille sur le disque : si un accord sonne faux quand tu joues avec, fie-toi au disque.",
@@ -1062,7 +1101,7 @@ const LESSONS = {
     difficultyText: "Débutant. Trois accords, une seule forme à déplacer.",
     skill: "Dynamique et fluidité des power chords : changer d'accord sans casser le rythme, accentuer certaines attaques sans accélérer, choisir la durée de chaque accord.",
     duration: "Compte une à deux semaines à 15 minutes par jour.",
-    how: "Huit étapes après celle-ci, une seule nouveauté à chaque fois. Coche les critères quand tu y arrives : c'est toi le juge, l'app ne t'écoute pas pendant la leçon. Ta progression reste sur ce téléphone.",
+    how: "Huit étapes après celle-ci, une seule nouveauté à chaque fois. Coche les critères quand tu y arrives : c'est toi le juge, l'app ne t'écoute pas pendant la leçon. Ta progression reste sur cet appareil.",
     sources: {
       fromSong: [
         "Le style : punk mélodique, power chords et coups vers le bas.",
@@ -1240,7 +1279,7 @@ const LESSONS = {
     difficultyText: "Débutant, en accompagnement simplifié. Quatre accords ouverts.",
     skill: "Les accords ouverts et un strumming en balancier, avec des graves, des aigus et des nuances.",
     duration: "Compte deux semaines à 15 minutes par jour : les accords ouverts demandent un peu de patience aux doigts.",
-    how: "Neuf étapes après celle-ci, une seule nouveauté à chaque fois. Coche les critères quand tu y arrives : c'est toi le juge, l'app ne t'écoute pas pendant la leçon. Ta progression reste sur ce téléphone.",
+    how: "Neuf étapes après celle-ci, une seule nouveauté à chaque fois. Coche les critères quand tu y arrives : c'est toi le juge, l'app ne t'écoute pas pendant la leçon. Ta progression reste sur cet appareil.",
     sources: {
       fromSong: [
         "Le style : indie et jangle pop, un accompagnement léger qui laisse sonner les accords.",
@@ -2670,8 +2709,8 @@ function showRiffPos(el, r, i){
   el.querySelectorAll('.tab .ev').forEach(g=>g.classList.toggle('on', +g.dataset.ev===i));
   const now$ = el.querySelector('.dc-now'), next$ = el.querySelector('.dc-next');
   if(!now$) return;
-  if(i<0){ now$.textContent = '·'; next$.textContent = 'silence'; return; }
-  const e = r.events[i]; now$.textContent = e.f; next$.textContent = `corde de ${STR_NAMES[e.s]}${fingerText(e)?' · '+fingerText(e):''}`;
+  if(i<0){ updatePracticeNeck(el,Array(6).fill(-1)); now$.textContent = '·'; next$.textContent = 'silence'; return; }
+  const e = r.events[i]; const fr=Array(6).fill(-1), fingers=Array(6).fill(0); fr[e.s]=e.f; fingers[e.s]=e.finger; updatePracticeNeck(el,fr,fingers); now$.textContent = e.f; next$.textContent = `corde de ${STR_NAMES[e.s]}${fingerText(e)?' · '+fingerText(e):''}`;
 }
 /* Une note de guitare à un instant précis (même son de corde pincée que le reste de l'app). */
 function pluckAt(freq, when, dur, gain=0.4, out){
@@ -2798,19 +2837,19 @@ function chordCards(song, names){
 function stepHtml(song, L, st, sc){
   const s = sc.step, got = (st.checks||{})[s.id] || [];
   return `
-    <div><p class="eyebrow">Étape ${sc.n+(L.introStep?1:0)} sur ${L.introStep?L.steps.length+3:L.numberAll?L.steps.length+2:L.steps.length} · Nouveau : ${s.novelty}</p><h1 class="h-step">${s.title}</h1></div>
+    <div class="lesson-layout"><div class="lesson-copy"><div><p class="eyebrow">Étape ${sc.n+(L.introStep?1:0)} sur ${L.introStep?L.steps.length+3:L.numberAll?L.steps.length+2:L.steps.length} · Nouveau : ${s.novelty}</p><h1 class="h-step">${s.title}</h1></div>
     <p class="lead">${s.goal}</p>
     ${s.chords ? chordCards(song, s.chords) : ''}
-    ${s.sections.map(x=>`<div class="lsec"><h3>${x.h}</h3>${x.p?`<p>${x.p}</p>`:''}${x.list?`<ul class="tips">${x.list.map(li=>`<li>${li}</li>`).join('')}</ul>`:''}</div>`).join('')}
+    <details class="lesson-details"${!(s.drills||[]).length?' open':''}><summary>Le geste, pas à pas</summary>${s.sections.map(x=>`<div class="lsec"><h3>${x.h}</h3>${x.p?`<p>${x.p}</p>`:''}${x.list?`<ul class="tips">${x.list.map(li=>`<li>${li}</li>`).join('')}</ul>`:''}</div>`).join('')}</details>
     ${s.demos?`<div class="demos">${s.demos.map((d,i)=>`<button type="button" class="ghost" data-demo="${i}">${d.label}</button>`).join('')}</div>`:''}
-    ${(s.drills||[]).map((d,i)=>drillHtml(d, s.id+'-'+i)).join('')}
+    </div><div class="lesson-practice">${(s.drills||[]).map((d,i)=>drillHtml(d, s.id+'-'+i)).join('')}
     ${s.action ? `<a class="secondary" href="#${s.action.href}-${song.id}">${s.action.label}</a>` : ''}
     ${s.teacher?`<div class="prof"><h3>Le conseil du prof</h3><p>${s.teacher}</p></div>`:''}
     ${s.easier && !(s.drills||[]).some(d=>d.help)?`<button type="button" class="ghost too-hard" data-hard aria-expanded="false">C'est trop difficile</button>
       <div class="easy" hidden><h3>Variante plus simple</h3><p>${s.easier}</p>${(s.easyDrills||[]).map((d,i)=>drillHtml(d, s.id+'-e'+i)).join('')}</div>`:''}
-    <div class="lsec"><h3>Erreurs fréquentes</h3><dl class="mistakes">${s.mistakes.map(m=>`<div><dt>${m.e}</dt><dd>${m.fix}</dd></div>`).join('')}</dl></div>
+    <details class="lesson-details"><summary>Si ça coince : les erreurs fréquentes</summary><div class="lsec"><h3>Erreurs fréquentes</h3><dl class="mistakes">${s.mistakes.map(m=>`<div><dt>${m.e}</dt><dd>${m.fix}</dd></div>`).join('')}</dl></div></details>
     <div class="lsec"><h3>${s.tempoLadder?'Paliers atteints':'Pour valider l\'étape'}</h3>${critHtml(s.id, s.criteria, got)}
-      <button type="button" class="ghost restart" data-restart="${s.id}">Recommencer l'étape</button></div>`;
+      <button type="button" class="ghost restart" data-restart="${s.id}">Recommencer l'étape</button></div></div></div>`;
 }
 function critHtml(key, list, got){
   return `<ul class="crit">${list.map((c,i)=>`<li><label><input type="checkbox" id="crit-${key}-${i}" data-key="${key}" data-i="${i}"${got[i]?' checked':''}><span>${typeof c==='string'?c:c.t}</span></label></li>`).join('')}</ul>`;
@@ -2868,6 +2907,26 @@ $('view-learn').addEventListener('click', e=>{
 
 /* ---------- Exercice au métronome ---------- */
 const SYM = {D:'↓', U:'↑', X:'↑', C:'●', '':'·'};
+function practiceNeck(fr, fingerOverride){
+  const max = Math.max(5,...fr), min = Math.max(1,max-5), count=6;
+  const x0=38, fw=48, y=s=>22+(5-s)*24;
+  let svg=`<svg viewBox="0 0 342 175" role="img" aria-label="Positions sur le manche, mi aigu en haut, mi grave en bas"><title>${fr.map((f,i)=>STR_NAMES[i]+': '+(f<0?'ne pas jouer':f===0?'à vide':'case '+f)).join(', ')}</title>`;
+  for(let k=0;k<=count;k++) svg+=`<line x1="${x0+k*fw}" x2="${x0+k*fw}" y1="22" y2="142" stroke="var(--line)" stroke-width="${k===0&&min===1?4:1}"/>`;
+  for(let k=0;k<count;k++) svg+=`<text x="${x0+(k+.5)*fw}" y="168" text-anchor="middle" fill="var(--muted)" font-size="11">${min+k}</text>`;
+  const fingers=fingerOverride||fingering(fr).fingers;
+  fr.forEach((f,i)=>{svg+=`<line x1="${x0}" x2="326" y1="${y(i)}" y2="${y(i)}" stroke="var(--muted)" opacity="${f<0?.3:.8}" stroke-width="${1+(5-i)*.2}"/><text x="10" y="${y(i)+4}" font-size="11" fill="var(--muted)">${STR_LET[i]}</text>`;
+    if(f>=0){const x=f===0?28:x0+(f-min+.5)*fw;svg+=`<circle cx="${x}" cy="${y(i)}" r="10" fill="var(--accent)"/><text x="${x}" y="${y(i)+4}" text-anchor="middle" fill="var(--on-accent)" font-size="11" font-weight="700">${f===0?'0':fingers[i]||'•'}</text>`;}
+  });return svg+'</svg>';
+}
+function drillNeck(d){
+  let fr, fingers;
+  if(d.riff){const e=d.riff.events[0];fr=Array(6).fill(-1);fr[e.s]=e.f;fingers=Array(6).fill(0);fingers[e.s]=e.finger;}
+  else if(d.bars){fr=lessonChords()?.find(c=>c.name===drillBars(d)[0][0])?.frets;}
+  if(!fr)return '';
+  return `<div class="practice-neck">${practiceNeck(fr,fingers)}<p>Mi aigu en haut · Chiffres : doigts · 0 : corde à vide</p></div>`;
+}
+function updatePracticeNeck(el,fr,fingers){const target=el.querySelector('.practice-neck svg');if(target)target.outerHTML=practiceNeck(fr,fingers);}
+
 function drillHtml(d, key, opts={}){
   if(d.manual) return manualHtml(d, key, opts);
   const tempos = d.tempos || [d.tempo];
@@ -2875,6 +2934,7 @@ function drillHtml(d, key, opts={}){
     ${opts.inner ? `<p class="note-small">${d.hint||''}</p>` : opts.bare ? '' : `<div class="drill-head"><b>${d.label}</b><span class="tag ${d.source||'exercice'}">${d.source==='morceau'?'Grille du morceau, simplifiée':'Exercice'}</span></div>
     <p class="note-small">${d.hint}</p>`}
     <div class="drill-chord"${d.bars||d.riff?'':' hidden'}><span class="dc-now">${d.bars?drillBars(d)[0][0]:d.riff?d.riff.events[0].f:''}</span><span class="dc-next"></span><span class="dc-note"></span></div>
+    ${drillNeck(d)}
     ${d.riff ? `<div class="tab-wrap">${tabSvg(d.riff)}</div>` : `<div class="drill-row">${d.pattern.map((p,i)=>`<div class="cell${p==='X'?' x':''}" data-s="${i}">${d.marks?`<span class="mark${d.marks[i]==='>'?' acc':''}">${d.marks[i]||'&nbsp;'}</span>`:''}<span class="arr">${!p&&d.cut&&i%2===0?'<small>coupe</small>':SYM[p]}</span><span class="cnt">${COUNTS[i]}</span></div>`).join('')}</div>`}
     <div class="drill-ctrl">${d.riff?`<button type="button" class="voice" data-voice aria-pressed="true" title="L'app joue les notes avec toi">Entendre le riff</button>`:''}${tempos.length>1?`<div class="seg tempo-seg">${tempos.map(t=>`<button type="button" data-bpm="${t}" aria-pressed="${t===d.tempo}"><b>${t}</b></button>`).join('')}</div>`:''}
       <button type="button" class="drill-go">Démarrer</button></div>
@@ -2907,7 +2967,7 @@ function manualView(d, i){
   }
   const c = d.seq[i], nx = d.seq[i+1], ch = lessonChords().find(x=>x.name===c);
   return `<div class="man-txt"><span class="dc-now">${c}</span><span class="dc-next">${nx ? 'puis '+nx : 'Dernier'}</span>
-      <span class="man-count">${i+1} / ${d.seq.length}</span></div><div class="man-svg">${chordSvg(ch.frets)}</div>`;
+      <span class="man-count">${i+1} / ${d.seq.length}</span></div><div class="practice-neck" style="width:100%">${practiceNeck(ch.frets)}<p>Chiffres : doigts · 0 : corde à vide</p></div>`;
 }
 function manualStep(el, what){
   const d = findDrill(el.dataset.key);
@@ -2984,6 +3044,7 @@ function drillFrame(){
         const L = DR.bars.length, bar = Math.floor(n/8)%L, beat = (n%8)>>1, cur = DR.bars[bar][beat];
         let k = bar*4+beat+1, nx = cur;
         for(let j=0;j<L*4 && nx===cur;j++,k++) nx = DR.bars[Math.floor(k/4)%L][k%4];
+        const frets=lessonChords()?.find(c=>c.name===cur)?.frets; if(frets) updatePracticeNeck(DR.el,frets);
         now$.textContent = cur; next$.textContent = nx!==cur ? 'puis '+nx : '';
         if(DR.d.barNotes) DR.el.querySelector('.dc-note').textContent = DR.d.barNotes[bar] || '';
       }
