@@ -407,7 +407,7 @@ dialog::backdrop{background:rgba(10,10,9,.55)}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-</head>
+<style>nav.tabs .wrap{grid-template-columns:repeat(3,1fr)}.sync-panel{background:#20201e;color:#f6f3ed;padding:18px;border-radius:16px;margin:12px auto;max-width:680px}.sync-panel h1{font-size:clamp(23px,5vw,34px);margin:8px 0}.sync-panel p{margin:8px 0 16px;color:#c5c1ba}.sync-kicker,.sync-pair small{font-size:11px;letter-spacing:1px;color:#aaa69e}.sync-panel select{background:#343430;color:white;border:1px solid #666;border-radius:6px;padding:8px;max-width:100%;font-size:16px}.sync-panel label{font-size:14px}.sync-pair{display:flex;align-items:center;justify-content:space-between;margin:16px 0}.sync-pair div{display:grid;gap:4px}.sync-pair strong{font-size:32px}.sync-pair div:first-child strong{color:#ff984e}.sync-pair span{font-size:13px}.sync-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #494844;padding-top:14px}.sync-panel button{cursor:pointer;color:inherit;background:#393935;border:0;border-radius:8px;padding:12px}.sync-panel #sync-go{background:#ff984e;color:#171715;border-radius:50%;width:52px;height:52px;font-size:22px}.sync-panel #sync-help{margin-top:12px}#sync-neck svg{display:block;width:100%;height:auto;margin-top:12px}#sync-beats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#sync-beats div{background:#343430;border:2px solid transparent;border-radius:9px;text-align:center;padding:10px 0;font-size:22px}#sync-beats div small{display:block;font-size:12px}#sync-beats .prep{color:#ff984e}#sync-beats .active{border-color:#ff984e;background:#514034}</style></head>
 <body>
 
 <header class="top"><div class="wrap">
@@ -463,7 +463,7 @@ dialog::backdrop{background:rgba(10,10,9,.55)}
   <section class="view wrap" id="view-song" hidden></section>
   <section class="view wrap" id="view-play" hidden></section>
   <section class="view wrap" id="view-learn" hidden></section>
-</main>
+<section id="view-sync" hidden><div class="sync-panel"><p class="sync-kicker">ENTRAÎNEMENT DU JOUR</p><h1>SYNC 01 — Les deux mains</h1><p>Changements d'accords · 5 min</p><label>Étape <select id="sync-stage"><option value="0">1 · Sans métronome</option><option value="1" selected>2 · Trois attaques + préparation</option><option value="2">3 · Quatre attaques</option><option value="3">4 · Deux temps par accord</option><option value="4">5 · Consolidation</option></select></label><div id="sync-neck"></div><div class="sync-pair"><div><small>ACCORD ACTUEL</small><strong id="sync-now"></strong><span id="sync-root"></span></div><span>→</span><div><small>À SUIVRE</small><strong id="sync-next"></strong><span id="sync-nextroot"></span></div></div><div id="sync-beats"></div><p id="sync-hint" aria-live="polite"></p><div class="sync-controls"><label><select id="sync-tempo"><option>50</option><option selected>60</option><option>65</option><option>70</option><option>80</option></select> BPM</label><label><input id="sync-loop" type="checkbox" checked> Boucle</label><button id="sync-go" type="button">▶</button></div><button id="sync-help" type="button">C'est trop difficile</button><p id="sync-helptext" hidden>Ralentis à 50 BPM, ou choisis l'étape sans métronome. Déplace les trois doigts ensemble. Travaille ensuite les coups vers le bas sur les cordes étouffées.</p></div></section></main>
 
 <nav class="tabs" aria-label="Navigation"><div class="wrap">
   <a href="#accordeur" id="tab-tuner">
@@ -471,7 +471,7 @@ dialog::backdrop{background:rgba(10,10,9,.55)}
     Accordeur</a>
   <a href="#morceaux" id="tab-songs">
     <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="16.5" cy="16" r="2.5" fill="currentColor"/></svg>
-    Morceaux</a>
+    Morceaux</a><a href="#technique" id="tab-sync">Technique</a>
 </div></nav>
 
 <dialog id="tuning-sheet" aria-labelledby="ts-title"><div class="sheet">
@@ -3136,7 +3136,11 @@ function route(){
   const song = h.startsWith('morceau-') ? SONGS.find(s=>s.id===h.slice(8)) : null;
   const jam = h.startsWith('jouer-') ? SONGS.find(s=>s.id===h.slice(6) && s.play) : null;
   const learn = h.startsWith('apprendre-') ? SONGS.find(s=>s.id===h.slice(10) && LESSONS[s.id]) : null;
-  const view = learn ? 'learn' : jam ? 'play' : song ? 'song' : h==='morceaux' ? 'songs' : 'tuner';
+  const view = h==='technique' ? 'sync' : learn ? 'learn' : jam ? 'play' : song ? 'song' : h==='morceaux' ? 'songs' : 'tuner';
+  $('view-sync').hidden = view!=='sync';
+  if(view!=='sync') syStop();
+  $('tab-sync').toggleAttribute('aria-current',view==='sync');
+  if(view==='sync') $('tab-sync').setAttribute('aria-current','page');
   $('view-play').hidden = view!=='play';
   if(jam) renderPlay(jam); else stopPlay();
   $('view-learn').hidden = view!=='learn';
@@ -3147,9 +3151,9 @@ function route(){
   $('view-song').hidden = view!=='song';
   if(song) renderSong(song);
   $('tab-tuner').toggleAttribute('aria-current', view==='tuner');
-  $('tab-songs').toggleAttribute('aria-current', view!=='tuner');
+  $('tab-songs').toggleAttribute('aria-current', view!=='tuner' && view!=='sync');
   if(view==='tuner') $('tab-tuner').setAttribute('aria-current','page');
-  else $('tab-songs').setAttribute('aria-current','page');
+  else if(view!=='sync') $('tab-songs').setAttribute('aria-current','page');
   document.querySelector('main').scrollTop = 0;
 }
 const fromUrl = ()=>{ page = location.hash.slice(1); route(); };
@@ -3174,6 +3178,30 @@ $('install-btn').addEventListener('click', async ()=>{
   $('install-sheet').showModal();
 });
 if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+
+// SYNC 01 — independent technique exercise
+let SY=null, syChord=0;
+const syDur=[45,60,75,60,60];
+function syDraw(n=-1){
+ const stage=+$('sync-stage').value, span=stage>=3?2:4, c=stage===0?syChord:Math.floor(Math.max(0,n)/span)%2, b=n<0?-1:n%4;
+ const names=['A5','D5'], roots=['La','Ré'];
+ $('sync-now').textContent=names[c]; $('sync-next').textContent=names[1-c]; $('sync-root').textContent='Tonique : '+roots[c]; $('sync-nextroot').textContent='Tonique : '+roots[1-c];
+ let v='<svg viewBox="0 0 360 142" role="img" aria-label="Manche '+names[c]+'"><rect x="26" y="20" width="328" height="112" rx="5" fill="#50392c"/>';
+ for(let i=0;i<6;i++){let x=26+i*54;v+='<path d="M'+x+' 20V132" stroke="#c1b6a5" stroke-width="2"/><text x="'+(x+27)+'" y="13" fill="#ddd" text-anchor="middle" font-size="10">'+(i+4)+'</text>';if([5,7,9].includes(i+4))v+='<circle cx="'+(x+27)+'" cy="76" r="4" fill="#9a806a"/>';}
+ for(let i=0;i<6;i++){let y=27+i*19;v+='<text x="12" y="'+(y+4)+'" fill="#ddd" font-size="11">'+['e','B','G','D','A','E'][i]+'</text><path d="M26 '+y+'H354" stroke="#d7c7ae" stroke-width="'+(0.7+i*.24)+'"/>';}
+ [[5,5-c,1],[7,4-c,3],[7,3-c,4]].forEach(([f,i,k])=>{let x=26+(f-4)*54+27,y=27+i*19;v+='<circle cx="'+x+'" cy="'+y+'" r="9" fill="'+(k===1?'#ff984e':'#f6f3ed')+'"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" font-size="11" fill="#171715">'+k+'</text>';});
+ $('sync-neck').innerHTML=v+'</svg>';
+ $('sync-beats').innerHTML=Array.from({length:4},(_,i)=>'<div class="'+(stage===1&&i===3?'prep ':'')+(b===i?'active':'')+'"><small>'+(i+1)+'</small>'+(stage===1&&i===3?'→':'↓')+'</div>').join('');
+ $('sync-hint').textContent=stage===0?'Place tes doigts, joue une fois, puis passe à l’accord suivant.':n<0?'Prêt ? Décompte de quatre temps au démarrage.':stage===1?'Sur le quatrième temps, prépare l’accord suivant.':stage>=3?'Change d’accord tous les deux temps.':'Prépare le changement juste avant le premier temps.';
+}
+function syStop(){if(SY){cancelAnimationFrame(SY.raf);SY=null;} $('sync-go').textContent=+$('sync-stage').value===0?'Suivant':'▶';$('sync-go').setAttribute('aria-label','Démarrer');syDraw();}
+function syFrame(){if(!SY)return;const now=ctx.currentTime, p=SY.period;while(SY.t+SY.next*p<now+.08){if(SY.t+SY.next*p>=now-.02)click(Math.max(now,SY.t+SY.next*p),SY.next%4===0);SY.next++;}const n=Math.floor((now-SY.t)/p);if(n!==SY.last){SY.last=n;if(n<0){$('sync-hint').textContent='Décompte : '+(n+5); }else{if(n%4===0&&n*p>=syDur[+$('sync-stage').value]&&!$('sync-loop').checked){syStop();return;}syDraw(n);}}SY.raf=requestAnimationFrame(syFrame);}
+$('sync-go').addEventListener('click',()=>{if(+$('sync-stage').value===0){syChord=1-syChord;syDraw();return;}if(SY){syStop();return;}stopPlay();stopDrill();stopSession();const ac=audio(),period=60/+$('sync-tempo').value;SY={period,t:ac.currentTime+.12+4*period,next:-4,last:-99};$('sync-go').textContent='Ⅱ';$('sync-go').setAttribute('aria-label','Pause');SY.raf=requestAnimationFrame(syFrame);});
+['sync-stage','sync-tempo'].forEach(id=>$(id).addEventListener('change',()=>{syChord=0;syStop();}));
+$('sync-help').addEventListener('click',()=>{$('sync-helptext').hidden=!$('sync-helptext').hidden;});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&SY)syStop();});
+syStop();
 
 renderTuning(); renderSongs(); route();
 </script>
